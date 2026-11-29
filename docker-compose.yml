@@ -1,0 +1,39 @@
+# One command:  docker compose up --build
+# Runs on a laptop with no paid keys. The database password below is a local-only default.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: paywatch
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-paywatch}
+      POSTGRES_DB: paywatch
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"   # reachable from your laptop only
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U paywatch"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://paywatch:${POSTGRES_PASSWORD:-paywatch}@db:5432/paywatch
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - files:/srv/data
+    ports:
+      - "8000:8000"
+    # Seeding is safe to repeat: it only creates accounts that do not exist yet.
+    command: sh -c "python -m app.seed && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+volumes:
+  pgdata:
+  files:

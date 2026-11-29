@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PayWatch</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="styles.css">
+<script>
+/* Always open light; dark only when the person chose it (saved on this device). */
+(function(){var t='light';try{t=localStorage.getItem('pw-theme')||'light'}catch(e){}document.documentElement.dataset.theme=t==='dark'?'dark':'light'})();
+</script>
+</head>
+<body class="noauth">
+<nav id="nav" aria-label="Main"></nav>
+<div id="amb"></div>
+<main id="m" aria-live="polite"><p class="skeleton">Loading…</p></main>
+<div id="sp"><div><img data-lg alt="PayWatch" src="assets/LGL.png" style="width:260px;max-width:70vw"><p>Every invoice, paid once.</p><span class="ld"><u></u></span></div></div>
+<div id="cp"><div><input id="ci" placeholder="Jump to a page, invoice or action" aria-label="Search and actions" autocomplete="off"><ul id="cl"></ul></div></div>
+<script src="core.js"></script>
+<script src="views.js"></script>
+<script src="boot.js"></script>
+</body></html>
